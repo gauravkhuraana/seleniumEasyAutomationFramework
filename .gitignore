@@ -1,2 +1,6 @@
 /bin/
 test-output
+
+
+# -- Added by gitignore-improver (missing patterns) --
+*.log
