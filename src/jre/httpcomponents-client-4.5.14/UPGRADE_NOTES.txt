@@ -1,0 +1,24 @@
+Vendored dependency upgrade notes
+=================================
+
+This directory previously contained Apache HttpComponents Client 4.5.3
+(src/jre/httpcomponents-client-4.5.3). It was upgraded in place to remediate a
+Dependabot security alert against org.apache.httpcomponents:httpclient 4.5.3
+(CVE-2020-13956 - incorrect URI handling in the default parser), which is fixed
+in httpclient 4.5.13 and later.
+
+Changes:
+  httpclient       4.5.3  -> 4.5.14
+  httpclient-cache 4.5.3  -> 4.5.14
+  httpclient-win   4.5.3  -> 4.5.14
+  httpmime         4.5.3  -> 4.5.14
+  fluent-hc        4.5.3  -> 4.5.14
+  httpcore         4.4.6  -> 4.4.16   (matching core release for 4.5.14)
+
+Jars were downloaded from Maven Central. The remaining jars in lib/
+(commons-codec, commons-logging, jna, jna-platform) are unchanged.
+
+The Eclipse .classpath entries were updated to point at the new directory name
+and jar file names. The bundled sources/examples/tutorial files are the ones
+shipped with the original 4.5.3 distribution and are documentation only; they
+are not part of the compiled classpath.
